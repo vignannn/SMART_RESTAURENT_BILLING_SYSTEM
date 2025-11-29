@@ -1,0 +1,81 @@
+#include<stdio.h>
+int main()
+{
+	int i,j;
+	int total_customers,num_items,item_code,quantity;
+	float total_bill,item_total,total_revenue = 0;
+	char customer_name[50];
+	printf(" ~ Welcome ~\n");
+	printf("Entet Total Number Of Customers: \n");
+	scanf("%d",&total_customers);
+	
+	for(i=1;i<=total_customers;i++)
+	{
+	  printf(" customer %d\n",i);
+	  printf("Enter Customer Name: \n");
+	  scanf("%s",&customer_name);
+	  
+	  printf("\n ~ Menu ~\n");
+	  printf("Code  Item Name                     Price($) \n");
+	  printf("1.    Mutton Biryani                  180  \n");
+	  printf("2.    Chicken Biryani                 160  \n");
+	  printf("3.    Veg Biryani                     120  \n");
+	  printf("4.    Chicken Shawarma                100  \n");
+	  printf("5.    Chineese Items (any item)       90   \n");
+	  printf("6.    Water Bottle (500 ml)           10   \n");
+	  printf("------------------------------------------------\n");
+	  
+	  printf("\n Enter Number Of Items: ");
+	  scanf("%d",&num_items);
+	  total_bill = 0;
+	  for( j=1;j<=num_items;j++)
+	  {
+	  	printf("\nEnter Item Code: ");
+	  	scanf("%d",&item_code);
+	  	printf("Enter Quantity: ");
+	  	scanf("%d",&quantity);
+	  	
+	  	switch(item_code)
+	  	{
+	  		case 1:
+	  			item_total = 180*quantity;
+	  			printf("Mutton Biryani x %d = $%.2f\n",quantity,item_total);
+	  			break;
+	  		case 2:
+			  item_total = 160*quantity;
+			  printf("Chicken Biryani x %d = $%.2f\n",quantity,item_total);
+			  break;
+			case 3:
+			  item_total = 120*quantity;
+			  printf("Veg Biryani x %d = $%.2f\n",quantity,item_total);
+			  break;
+			case 4:
+			  item_total = 100*quantity;
+			  printf("Chicken Shawarma x %d = $%.2f\n",quantity,item_total);
+			  break;
+		    case 5:
+			  item_total = 90*quantity;
+			  printf("Chineese Item x %d = $%.2f\n",quantity,item_total);
+			  break;
+			case 6:
+			  item_total = 10*quantity;
+			  printf("Water Bottle x %d = $%.2f\n",quantity,item_total);
+			  break;
+			default :
+			   printf("Inavalid Item Code !!\n");
+			   item_total = 0;
+			   break;  
+	  	}
+	  	total_bill += item_total;
+	  }
+	  printf("\n Cusotmer %d Bill : \n",i);
+	  printf("Total Bill : $%.2f\n",total_bill);
+	  total_revenue += total_bill;
+	}
+	printf("~ SUMMERY ~ \n");
+	printf("Total Customers Served: %d\n",total_customers);
+	printf("Total_revenue: $%.2f\n",total_revenue);
+	
+	return 0;
+	
+}
